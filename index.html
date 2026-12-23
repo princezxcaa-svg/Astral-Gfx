@@ -1,0 +1,384 @@
+ASTRAL GFX — Website Cod
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090711">
+<meta name="description" content="ASTRAL GFX - Premium Minecraft, Web and Discord Development Studio.">
+<title>ASTRAL GFX | Premium Digital Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#090711;
+  --card:#151120;
+  --purple:#a36bff;
+  --light:#c5a4ff;
+  --text:#fff;
+  --muted:#aaa4b7;
+}
+
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  overflow-x:hidden;
+}
+a {text-decoration:none;color:inherit}
+
+nav {
+  position:sticky;
+  top:0;
+  z-index:100;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 8%;
+  background:#090711ed;
+  border-bottom:1px solid #ffffff12;
+  backdrop-filter:blur(15px);
+}
+.logo {font-size:22px;font-weight:900;letter-spacing:1px}
+.logo span {color:var(--purple)}
+.navlinks {display:flex;gap:25px;align-items:center}
+.navlinks a {font-size:12px;color:#ccc;transition:.3s}
+.navlinks a:hover {color:var(--purple)}
+.navbtn {
+  background:var(--purple);
+  color:white!important;
+  padding:11px 17px;
+  border-radius:7px;
+}
+
+.hero {
+  min-height:650px;
+  padding:120px 20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:
+  radial-gradient(ellipse at 50% 15%,#813bff38,transparent 60%);
+}
+.tag {
+  border:1px solid #a36bff66;
+  background:#a36bff12;
+  color:var(--light);
+  padding:10px 18px;
+  border-radius:30px;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-bottom:28px;
+}
+.hero h1 {
+  font-size:clamp(43px,8vw,85px);
+  line-height:1.08;
+  font-weight:900;
+  letter-spacing:-4px;
+}
+.gradient {
+  background:linear-gradient(90deg,#fff,#c5a4ff,#8b4dff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.hero p {
+  max-width:580px;
+  margin:25px auto 32px;
+  color:var(--muted);
+  line-height:1.9;
+  font-size:14px;
+}
+.btn {
+  display:inline-block;
+  padding:15px 23px;
+  margin:5px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:700;
+  transition:.3s;
+}
+.btn:hover {transform:translateY(-4px)}
+.primary {
+  background:var(--purple);
+  color:white;
+  box-shadow:0 5px 30px #a36bff35;
+}
+.secondary {
+  border:1px solid #ffffff35;
+  color:white;
+}
+
+section {padding:90px 8%}
+.dark {background:#0e0b17}
+.heading {text-align:center;margin-bottom:45px}
+.heading small {
+  color:var(--purple);
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:800;
+}
+.heading h2 {font-size:35px;margin:13px 0}
+.heading p {color:var(--muted);font-size:13px;line-height:1.8}
+
+.about-text {
+  max-width:760px;
+  margin:auto;
+  text-align:center;
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.card {
+  padding:30px 25px;
+  background:linear-gradient(145deg,#191426,#100d19);
+  border:1px solid #ffffff12;
+  border-radius:13px;
+  transition:.3s;
+}
+.card:hover {
+  transform:translateY(-7px);
+  border-color:#a36bff88;
+  box-shadow:0 12px 35px #a36bff15;
+}
+.number {color:var(--purple);font-size:11px;font-weight:800}
+.card h3 {font-size:17px;margin:18px 0 12px}
+.card p {font-size:12px;line-height:1.9;color:var(--muted)}
+
+.project {
+  padding:30px;
+  border-radius:13px;
+  background:var(--card);
+  border:1px solid #ffffff15;
+}
+.project h3 {margin-bottom:12px}
+.project p {font-size:12px;color:var(--muted);line-height:1.8}
+.project span {
+  display:inline-block;
+  color:var(--light);
+  font-size:10px;
+  margin-top:20px;
+  letter-spacing:1px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:45px;
+}
+.stat {
+  padding:25px 10px;
+  text-align:center;
+  background:#151120;
+  border:1px solid #ffffff12;
+  border-radius:12px;
+}
+.stat h3 {color:var(--purple);font-size:25px}
+.stat p {font-size:11px;color:var(--muted);margin-top:8px}
+
+.contact {
+  text-align:center;
+  background:radial-gradient(ellipse at center,#7132ca30,transparent 70%);
+}
+.contact p {
+  color:var(--muted);
+  font-size:13px;
+  margin:20px auto;
+  line-height:1.9;
+  max-width:500px;
+}
+
+footer {
+  padding:30px 15px;
+  text-align:center;
+  border-top:1px solid #ffffff15;
+  color:#85808f;
+  font-size:11px;
+  line-height:2;
+}
+footer b {color:var(--purple)}
+
+@media(max-width:750px) {
+  nav {padding:17px 5%;flex-wrap:wrap;gap:15px}
+  .logo {font-size:19px}
+  .navlinks {gap:13px;flex-wrap:wrap}
+  .navlinks a {font-size:10px}
+  .grid {grid-template-columns:1fr}
+  .stats {grid-template-columns:1fr}
+  section {padding:70px 6%}
+  .hero {min-height:570px;padding:90px 18px}
+  .hero h1 {letter-spacing:-2px}
+  .heading h2 {font-size:29px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#home" class="logo">ASTRAL <span>GFX.</span></a>
+  <div class="navlinks">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact" class="navbtn">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="tag">PREMIUM DIGITAL DEVELOPMENT STUDIO</div>
+  <h1>ENGINEERED TO<br><span class="gradient">STAND APART.</span></h1>
+  <p>
+    We create powerful Minecraft servers, modern websites
+    and custom Discord bots. Bringing your digital vision
+    to life with creativity and precision.
+  </p>
+  <div>
+    <a href="#services" class="btn primary">EXPLORE SERVICES</a>
+    <a href="#contact" class="btn secondary">GET IN TOUCH</a>
+  </div>
+</header>
+
+<section class="dark" id="about">
+  <div class="heading">
+    <small>WHO WE ARE</small>
+    <h2>About ASTRAL GFX</h2>
+  </div>
+  <div class="about-text">
+    ASTRAL GFX is a digital development studio focused on
+    delivering premium digital solutions. From Minecraft
+    server development to modern websites and custom
+    Discord bots, we turn your ideas into reality.
+    Our mission is to deliver quality, creativity and
+    a professional experience.
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <h3>01</h3>
+      <p>QUALITY FIRST</p>
+    </div>
+    <div class="stat">
+      <h3>24/7</h3>
+      <p>COMMUNITY SUPPORT</p>
+    </div>
+    <div class="stat">
+      <h3>100%</h3>
+      <p>DEDICATION</p>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="heading">
+    <small>WHAT WE DO</small>
+    <h2>Our Services</h2>
+    <p>Professional solutions for your digital projects.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="number">01 / MINECRAFT</div>
+      <h3>Minecraft Development</h3>
+      <p>Custom Lifesteal, SMP, Practice, PvP servers, plugins and complete server setups.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">02 / WEB</div>
+      <h3>Website Development</h3>
+      <p>Modern, responsive and professional websites for brands, communities and businesses.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">03 / DISCORD</div>
+      <h3>Custom Bot Development</h3>
+      <p>Custom Discord bots, automation, ticket systems and advanced server features.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">04 / SETUP</div>
+      <h3>Discord Server Setup</h3>
+      <p>Professional Discord server design, categories, channels, roles and permissions.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">05 / HOSTING</div>
+      <h3>Hosting & VPS Setup</h3>
+      <p>Server configuration, panel installation and hosting setup assistance.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">06 / CREATIVE</div>
+      <h3>Graphics & Branding</h3>
+      <p>Creative visual identity, logos, banners and digital branding solutions.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="portfolio">
+  <div class="heading">
+    <small>OUR WORK</small>
+    <h2>Featured Projects</h2>
+    <p>A showcase of our development capabilities.</p>
+  </div>
+
+  <div class="grid">
+    <div class="project">
+      <h3>Minecraft Projects</h3>
+      <p>Custom server configurations, gameplay systems and Minecraft communities.</p>
+      <span>MINECRAFT DEVELOPMENT</span>
+    </div>
+
+    <div class="project">
+      <h3>Web Projects</h3>
+      <p>Modern landing pages and responsive digital experiences.</p>
+      <span>WEB DEVELOPMENT</span>
+    </div>
+
+    <div class="project">
+      <h3>Discord Projects</h3>
+      <p>Custom bots, automated systems and professionally structured servers.</p>
+      <span>DISCORD DEVELOPMENT</span>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="heading">
+    <small>LET'S WORK TOGETHER</small>
+    <h2>Have a Project in Mind?</h2>
+  </div>
+  <p>
+    Ready to build something amazing?
+    Contact our team and let's bring your ideas to life.
+  </p>
+
+  <!-- Replace YOUR_INVITE_CODE with your Discord invite code -->
+  <a class="btn primary"
+     href="https://discord.gg/YOUR_INVITE_CODE"
+     target="_blank" rel="noopener">
+     JOIN OUR DISCORD
+  </a>https://discord.gg/sYG8fdbKB5
+</section>
+
+<footer>
+  <div class="logo">ASTRAL <span>GFX.</span></div>
+  <p>Engineered to Stand Apart.</p>
+  <p>© 2026 ASTRAL GFX. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
